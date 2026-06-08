@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Loft — Staff Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#B8860B;--gold-light:#D4A017;--gold-bg:#FDF6E3;--gold-border:#E8C84A;
+  --dark:#0F0D09;--dark2:#1A1712;--dark3:#242018;
+  --cream:#F5EDD8;--cream2:#E8D9BC;
+  --green:#2D6A4F;--green-bg:#EAF3DE;--green-border:#A8D580;
+  --red:#8B1A1A;--red-bg:#FCEBEB;--red-border:#F0A0A0;
+  --blue:#1A4A7A;--blue-bg:#E6F1FB;--blue-border:#90B4E0;
+  --amber:#8B4500;--amber-bg:#FFF0DC;--amber-border:#F0B870;
+  --surface:#FAFAF8;--surface2:#F0EDE8;--surface3:#E8E4DC;
+  --border:#D8D0C0;--border2:#C8C0B0;
+  --text:#1A1612;--text2:#4A4030;--text3:#7A7060;
+  --radius:12px;--radius-sm:8px;--radius-xs:5px;
+  --shadow:0 2px 12px rgba(0,0,0,0.08);--shadow-lg:0 8px 32px rgba(0,0,0,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100vh;background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--surface2)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── LOGIN ── */
+.login-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;background:linear-gradient(160deg,#0F0D09 0%,#1E1A12 50%,#0F0D09 100%)}
+.login-card{width:100%;max-width:420px;background:rgba(255,255,255,0.04);border:0.5px solid rgba(184,134,11,0.3);border-radius:var(--radius);padding:2.5rem 2rem;backdrop-filter:blur(10px)}
+.login-logo{text-align:center;margin-bottom:2rem}
+.login-logo-text{font-family:'Playfair Display',serif;font-size:36px;color:#E8C84A;font-style:italic;line-height:1}
+.login-logo-sub{font-family:'Bebas Neue',cursive;letter-spacing:.3em;font-size:12px;color:rgba(232,200,74,0.5);margin-top:4px}
+.login-divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(184,134,11,0.5),transparent);margin:.75rem auto}
+.login-label{font-size:11px;letter-spacing:.2em;color:rgba(232,200,74,0.6);text-transform:uppercase;margin-bottom:8px}
+.login-input{width:100%;background:rgba(255,255,255,0.06);border:0.5px solid rgba(184,134,11,0.3);border-radius:var(--radius-sm);padding:.8rem 1rem;color:#E8C84A;font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:.4em;text-align:center;outline:none;transition:border-color .2s,background .2s;margin-bottom:1rem}
+.login-input:focus{border-color:rgba(184,134,11,0.7);background:rgba(255,255,255,0.09)}
+.login-input::placeholder{color:rgba(232,200,74,0.2);font-size:16px;letter-spacing:.3em}
+.login-btn{width:100%;padding:.8rem;background:var(--gold);color:#0F0D09;border:none;border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:.1em;cursor:pointer;transition:all .2s;text-transform:uppercase}
+.login-btn:hover{background:var(--gold-light);transform:translateY(-1px)}
+.login-btn:active{transform:translateY(0)}
+.login-err{font-size:12px;color:#F08080;text-align:center;margin-top:.75rem;min-height:18px}
+.codes-section{margin-top:1.75rem;border-top:0.5px solid rgba(184,134,11,0.15);padding-top:1.25rem}
+.codes-title{font-size:10px;letter-spacing:.25em;color:rgba(232,200,74,0.4);text-transform:uppercase;text-align:center;margin-bottom:.75rem}
+.codes-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.code-pill{background:rgba(255,255,255,0.04);border:0.5px solid rgba(184,134,11,0.15);border-radius:var(--radius-xs);padding:.4rem .65rem}
+.code-dept{font-size:10px;color:rgba(255,255,255,0.35);margin-bottom:1px}
+.code-val{font-family:'Bebas Neue',cursive;font-size:14px;letter-spacing:.2em;color:rgba(232,200,74,0.7)}
+.code-pill.mkt{border-color:rgba(45,106,79,0.4)}.code-pill.mkt .code-val{color:rgba(168,213,128,0.8)}
+
+/* ── MAIN APP ── */
+.main-app{display:none;min-height:100vh;flex-direction:column}
+
+/* TOPBAR */
+.topbar{background:#0F0D09;border-bottom:0.5px solid rgba(184,134,11,0.2);padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:100}
+.tb-brand{font-family:'Playfair Display',serif;font-size:18px;color:#E8C84A;font-style:italic}
+.tb-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tb-role{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;letter-spacing:.05em}
+.tr-gm{background:rgba(184,134,11,0.2);color:#E8C84A;border:0.5px solid rgba(184,134,11,0.4)}
+.tr-hod{background:rgba(26,74,122,0.2);color:#90B4E0;border:0.5px solid rgba(26,74,122,0.4)}
+.tr-mkt{background:rgba(45,106,79,0.2);color:#A8D580;border:0.5px solid rgba(45,106,79,0.4)}
+.tb-clock{font-size:11px;color:rgba(255,255,255,0.3);font-family:'DM Sans',sans-serif}
+.logout-btn{font-size:11px;padding:4px 12px;border-radius:20px;border:0.5px solid rgba(255,255,255,0.15);background:none;color:rgba(255,255,255,0.4);cursor:pointer;transition:all .2s}
+.logout-btn:hover{border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.7)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#2D6A4F;display:inline-block;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* CONTENT AREA */
+.content{flex:1;padding:1.25rem;max-width:900px;margin:0 auto;width:100%}
+
+/* PANES */
+.pane{display:none;animation:fadeIn .25s ease}.pane.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* GM TABS */
+.gm-nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1.25rem;background:var(--surface2);padding:5px;border-radius:var(--radius);border:0.5px solid var(--border)}
+.gm-tab{flex:1;min-width:80px;background:none;border:none;padding:8px 12px;border-radius:var(--radius-sm);color:var(--text3);font-size:12px;cursor:pointer;transition:all .18s;font-family:'DM Sans',sans-serif;font-weight:400;text-align:center;white-space:nowrap}
+.gm-tab:hover{background:var(--surface3);color:var(--text2)}
+.gm-tab.active{background:#0F0D09;color:#E8C84A;font-weight:500;box-shadow:var(--shadow)}
+
+/* SECTION TITLE */
+.sec-title{font-size:11px;letter-spacing:.2em;color:var(--text3);text-transform:uppercase;margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
+.sec-title::after{content:'';flex:1;height:0.5px;background:var(--border)}
+
+/* INFO BOX */
+.info-box{background:var(--gold-bg);border:0.5px solid var(--gold-border);border-radius:var(--radius-sm);padding:.75rem 1rem;font-size:12px;color:var(--amber);line-height:1.7;margin-bottom:1rem}
+.info-box.green{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
+
+/* OVERVIEW GRID */
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:1.25rem}
+.ov-card{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius);padding:.9rem;box-shadow:var(--shadow);transition:box-shadow .2s}
+.ov-card:hover{box-shadow:var(--shadow-lg)}
+.ov-top{display:flex;align-items:flex-start;gap:8px;margin-bottom:.6rem}
+.ov-ico{width:28px;height:28px;border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ov-name{font-size:12px;font-weight:500;color:var(--text);line-height:1.3;flex:1}
+.ov-badge{font-size:10px;padding:2px 6px;border-radius:20px;font-weight:500;white-space:nowrap;flex-shrink:0}
+.ob-green{background:var(--green-bg);color:var(--green)}
+.ob-amber{background:var(--amber-bg);color:var(--amber)}
+.ob-red{background:var(--red-bg);color:var(--red)}
+.ob-none{background:var(--surface2);color:var(--text3)}
+.ov-bar-row{display:flex;align-items:center;gap:6px;margin-bottom:.4rem}
+.ov-bar{flex:1;height:3px;background:var(--surface3);border-radius:2px;overflow:hidden}
+.ov-fill{height:100%;border-radius:2px;transition:width .5s}
+.of-green{background:var(--green)}.of-amber{background:var(--gold)}.of-red{background:var(--red)}.of-none{background:var(--border2)}
+.ov-pct{font-size:10px;color:var(--text3);min-width:24px;text-align:right;font-weight:500}
+.ov-meta{font-size:10px;color:var(--text3);line-height:1.5}
+.sub-yes{color:var(--green)}.sub-no{color:var(--red)}
+
+/* DETAIL CARDS */
+.det-card{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius);margin-bottom:8px;box-shadow:var(--shadow);overflow:hidden}
+.det-head{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem;cursor:pointer;transition:background .15s;border-bottom:0.5px solid transparent}
+.det-head:hover{background:var(--surface2)}
+.det-card.open .det-head{border-bottom-color:var(--border);background:var(--surface2)}
+.det-hl{display:flex;align-items:center;gap:10px}
+.det-ico{width:26px;height:26px;border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.det-name{font-size:13px;font-weight:500;color:var(--text)}
+.det-meta{font-size:11px;color:var(--text3);margin-top:1px}
+.det-chev{font-size:18px;color:var(--text3);transition:transform .2s}
+.det-card.open .det-chev{transform:rotate(180deg)}
+.det-body{display:none;padding:.75rem 1rem}
+.det-card.open .det-body{display:block}
+.det-row{display:flex;align-items:center;gap:8px;padding:.35rem 0;border-bottom:0.5px solid var(--border);font-size:12px}
+.det-row:last-child{border:none}
+.det-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dd-green{background:var(--green)}.dd-gray{background:var(--border2)}
+.det-text{flex:1;color:var(--text2)}
+.det-text.done{text-decoration:line-through;color:var(--text3)}
+.det-note{margin-top:.65rem;padding:.6rem .85rem;background:var(--gold-bg);border-left:3px solid var(--gold);border-radius:0 var(--radius-xs) var(--radius-xs) 0;font-size:12px;color:var(--amber);line-height:1.6}
+
+/* EDITOR */
+.editor-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.editor-sel{font-size:13px;padding:.5rem .75rem;border-radius:var(--radius-sm);border:0.5px solid var(--border);background:#fff;color:var(--text);flex:1;min-width:140px;outline:none;box-shadow:var(--shadow)}
+.editor-sel:focus{border-color:var(--gold)}
+.editor-card{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:1rem}
+.editor-head-bar{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;background:var(--surface2);border-bottom:0.5px solid var(--border)}
+.editor-head-title{font-size:13px;font-weight:500;color:var(--text)}
+.editor-count{font-size:11px;color:var(--text3);background:var(--surface3);padding:2px 8px;border-radius:20px}
+.editor-list{padding:.25rem 0}
+.ei-row{display:flex;align-items:center;gap:8px;padding:.5rem 1rem;border-bottom:0.5px solid var(--border)}
+.ei-row:last-child{border:none}
+.ei-num{font-size:11px;color:var(--text3);min-width:20px;flex-shrink:0}
+.ei-text{flex:1;font-size:13px;color:var(--text);line-height:1.4;padding:.2rem 0}
+.ei-input{flex:1;font-size:13px;padding:.3rem .6rem;border-radius:var(--radius-xs);border:1px solid var(--gold);background:var(--gold-bg);color:var(--text);outline:none;display:none}
+.ei-input:focus{border-color:var(--gold-light)}
+.ei-btn-group{display:flex;gap:4px;flex-shrink:0}
+.ei-btn{font-size:11px;padding:3px 8px;border-radius:var(--radius-xs);cursor:pointer;border:0.5px solid var(--border);background:none;color:var(--text3);transition:all .15s;white-space:nowrap}
+.ei-btn:hover{background:var(--surface2);color:var(--text)}
+.ei-save{border-color:var(--green-border);background:var(--green-bg);color:var(--green);display:none}
+.ei-save:hover{background:#d4edca}
+.ei-del{border-color:var(--red-border);background:var(--red-bg);color:var(--red)}
+.ei-del:hover{background:#f8d7d7}
+.add-row{display:flex;gap:8px;padding:.75rem 1rem;border-top:0.5px solid var(--border);background:var(--surface2)}
+.add-input{flex:1;font-size:13px;padding:.5rem .75rem;border-radius:var(--radius-sm);border:0.5px solid var(--border);background:#fff;color:var(--text);outline:none}
+.add-input:focus{border-color:var(--gold)}
+.add-btn{font-size:12px;padding:.5rem 1rem;border-radius:var(--radius-sm);background:var(--gold);color:#0F0D09;border:none;cursor:pointer;font-weight:500;white-space:nowrap;transition:all .2s}
+.add-btn:hover{background:var(--gold-light)}
+
+/* HOD VIEW */
+.hod-banner{background:linear-gradient(135deg,#0F0D09 0%,#1E1A12 100%);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:1.25rem;border:0.5px solid rgba(184,134,11,0.3)}
+.hod-dept-name{font-family:'Playfair Display',serif;font-size:22px;color:#E8C84A;font-style:italic}
+.hod-hod-name{font-size:12px;color:rgba(255,255,255,0.45);margin-top:4px}
+.hod-prog-row{display:flex;align-items:center;gap:10px;margin-top:1rem}
+.hod-bar{flex:1;height:5px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden}
+.hod-fill{height:100%;border-radius:3px;transition:width .4s,background .4s}
+.hod-pct{font-size:13px;font-weight:500;min-width:36px;text-align:right}
+.hod-instructions{font-size:11px;color:rgba(255,255,255,0.3);margin-top:.6rem}
+
+.check-list{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:1rem}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:.8rem 1rem;border-bottom:0.5px solid var(--border);cursor:pointer;transition:background .12s;-webkit-tap-highlight-color:transparent}
+.check-item:last-child{border:none}
+.check-item:hover{background:var(--surface)}
+.check-item:active{background:var(--surface2)}
+.check-item.done{background:var(--surface)}
+.chk{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .2s;background:#fff}
+.check-item.done .chk{background:var(--green);border-color:var(--green)}
+.check-item.done .chk::after{content:'';display:block;width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+.ci-text{font-size:13px;color:var(--text);line-height:1.5;flex:1;transition:all .2s}
+.check-item.done .ci-text{text-decoration:line-through;color:var(--text3)}
+
+.note-box{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.note-label{font-size:11px;letter-spacing:.15em;color:var(--text3);text-transform:uppercase;margin-bottom:.5rem}
+.note-area{width:100%;font-size:13px;padding:.6rem .85rem;border-radius:var(--radius-sm);border:0.5px solid var(--border);background:var(--surface);color:var(--text);resize:none;min-height:75px;outline:none;line-height:1.6;transition:border-color .2s;font-family:'DM Sans',sans-serif}
+.note-area:focus{border-color:var(--gold)}
+
+.submit-btn{width:100%;padding:.85rem;background:var(--green);color:#fff;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;letter-spacing:.05em}
+.submit-btn:hover{opacity:.9;transform:translateY(-1px)}
+.submit-btn:active{transform:translateY(0)}
+.submit-btn.submitted{background:var(--green-bg);color:var(--green);border:0.5px solid var(--green-border);cursor:default;transform:none}
+
+/* MKT VIEW */
+.mkt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:1rem}
+.mkt-card{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius);padding:.9rem 1rem;box-shadow:var(--shadow)}
+.mkt-card-title{font-size:12px;font-weight:500;color:var(--text);margin-bottom:.65rem;padding-bottom:.5rem;border-bottom:0.5px solid var(--border)}
+.mkt-task{display:flex;align-items:flex-start;gap:9px;padding:.45rem 0;border-bottom:0.5px solid var(--border);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s}
+.mkt-task:last-child{border:none}
+.mkt-task:active{opacity:.7}
+.mkt-task.done{opacity:.5}
+.mkt-chk{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .2s;background:#fff}
+.mkt-task.done .mkt-chk{background:var(--green);border-color:var(--green)}
+.mkt-task.done .mkt-chk::after{content:'';display:block;width:6px;height:3px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+.mkt-text{font-size:12px;color:var(--text);line-height:1.5;flex:1}
+.mkt-task.done .mkt-text{text-decoration:line-through;color:var(--text3)}
+.mkt-tag{font-size:9px;padding:1px 5px;border-radius:3px;margin-left:2px;flex-shrink:0;margin-top:3px}
+.mt-ig{background:var(--gold-bg);color:var(--gold-light)}.mt-fb{background:var(--blue-bg);color:var(--blue)}.mt-field{background:var(--green-bg);color:var(--green)}.mt-content{background:#EEEDFE;color:#3C3489}
+
+/* RESPONSIVE */
+@media(max-width:500px){
+  .topbar{padding:.6rem 1rem}
+  .content{padding:1rem}
+  .gm-tab{font-size:11px;padding:7px 8px}
+  .ov-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .mkt-grid{grid-template-columns:1fr}
+  .login-card{padding:2rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-text">Urban Loft</div>
+      <div class="login-logo-sub">Café & Bar · Busia County</div>
+      <div class="login-divider"></div>
+    </div>
+    <div class="login-label">Your access code</div>
+    <input class="login-input" id="code-input" type="text" placeholder="e.g. GM01" maxlength="6"
+      oninput="this.value=this.value.toUpperCase()"
+      onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="login-btn" onclick="doLogin()">Sign In</button>
+    <div class="login-err" id="login-err"></div>
+    <div class="codes-section">
+      <div class="codes-title">Staff access codes</div>
+      <div class="codes-grid">
+        <div class="code-pill"><div class="code-dept">General Manager</div><div class="code-val">GM01</div></div>
+        <div class="code-pill"><div class="code-dept">Kitchen</div><div class="code-val">KIT02</div></div>
+        <div class="code-pill"><div class="code-dept">Bar & Beverages</div><div class="code-val">BAR03</div></div>
+        <div class="code-pill"><div class="code-dept">Maintenance</div><div class="code-val">MNT04</div></div>
+        <div class="code-pill"><div class="code-dept">Front of House</div><div class="code-val">FOH05</div></div>
+        <div class="code-pill"><div class="code-dept">Finance</div><div class="code-val">FIN06</div></div>
+        <div class="code-pill"><div class="code-dept">Delivery</div><div class="code-val">DEL07</div></div>
+        <div class="code-pill"><div class="code-dept">Procurement</div><div class="code-val">PRO08</div></div>
+        <div class="code-pill"><div class="code-dept">HR</div><div class="code-val">HRR09</div></div>
+        <div class="code-pill"><div class="code-dept">Events</div><div class="code-val">EVT10</div></div>
+        <div class="code-pill"><div class="code-dept">Security</div><div class="code-val">SEC11</div></div>
+        <div class="code-pill"><div class="code-dept">IT & Systems</div><div class="code-val">ITS12</div></div>
+        <div class="code-pill mkt"><div class="code-dept">Field Marketer</div><div class="code-val">MKT13</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="main-app" id="main-app">
+  <div class="topbar">
+    <div class="tb-brand">Urban Loft</div>
+    <div class="tb-right">
+      <span class="live-dot"></span>
+      <span class="tb-clock" id="tb-clock"></span>
+      <span class="tb-role" id="tb-role"></span>
+      <button class="logout-btn" onclick="doLogout()">Sign out</button>
+    </div>
+  </div>
+  <div class="content">
+    <div id="gm-pane" class="pane"></div>
+    <div id="hod-pane" class="pane"></div>
+    <div id="mkt-pane" class="pane"></div>
+  </div>
+</div>
+
+<script>
+// ── USERS ─────────────────────────────────────────────────────
+const USERS={
+  'GM01':{role:'gm',name:'General Manager',roleClass:'tr-gm'},
+  'KIT02':{role:'hod',name:'Kitchen',roleClass:'tr-hod',deptId:'kitchen'},
+  'BAR03':{role:'hod',name:'Bar & Beverages',roleClass:'tr-hod',deptId:'bar'},
+  'MNT04':{role:'hod',name:'Maintenance',roleClass:'tr-hod',deptId:'maintenance'},
+  'FOH05':{role:'hod',name:'Front of House',roleClass:'tr-hod',deptId:'service'},
+  'FIN06':{role:'hod',name:'Finance',roleClass:'tr-hod',deptId:'finance'},
+  'DEL07':{role:'hod',name:'Delivery',roleClass:'tr-hod',deptId:'delivery'},
+  'PRO08':{role:'hod',name:'Procurement',roleClass:'tr-hod',deptId:'procurement'},
+  'HRR09':{role:'hod',name:'HR & Recruitment',roleClass:'tr-hod',deptId:'hr'},
+  'EVT10':{role:'hod',name:'Events',roleClass:'tr-hod',deptId:'events'},
+  'SEC11':{role:'hod',name:'Security',roleClass:'tr-hod',deptId:'security'},
+  'ITS12':{role:'hod',name:'IT & Systems',roleClass:'tr-hod',deptId:'it'},
+  'MKT13':{role:'mkt',name:'Field Marketer',roleClass:'tr-mkt'},
+};
+
+// ── DEFAULT DATA ──────────────────────────────────────────────
+const DEFAULT_DEPTS=[
+  {id:'kitchen',name:'Kitchen',hod:'Head Chef',ico:'🍳',color:'#FDF6E3',tc:'#B8860B',
+   checks:['Opening mise en place completed','Equipment cleaned and functional','Stock levels checked — no shortages','Cold storage temperatures verified','Food safety and hygiene standards met','Waste log updated','Lunch prep done by 11AM','Dinner prep done by 5PM','All kitchen staff present and on time','End-of-day deep clean completed']},
+  {id:'bar',name:'Bar & Beverages',hod:'Bar Manager',ico:'🍸',color:'#FCEBEB',tc:'#8B1A1A',
+   checks:['Bar stock counted and restocked','Spirits, wines, mixers at par levels','Ice machine full and operational','Glassware clean and polished','Cocktail prep and garnishes ready','Till balanced from previous shift','Speed of service briefed to team','End-of-night bar reconciliation done']},
+  {id:'maintenance',name:'Maintenance',hod:'Maintenance Lead',ico:'🔧',color:'#EAF3DE',tc:'#2D6A4F',
+   checks:['Morning walk-through completed','Plumbing and drainage checked','Electrical — no faults reported','HVAC / AC working correctly','Restrooms cleaned and stocked','Lighting checked — no blown bulbs','Faults logged and reported to GM','Safety hazards cleared','Deep clean schedule on track']},
+  {id:'service',name:'Front of House',hod:'Head Waiter',ico:'🪑',color:'#EEEDFE',tc:'#3C3489',
+   checks:['Tables set 30 min before opening','Staff briefed on specials','Reservations checked and tables assigned','Uniforms and grooming standards met','Service speed targets briefed','Complaints actioned and logged','VIPs and regulars identified','Team debrief done after service']},
+  {id:'finance',name:'Finance',hod:'Finance Officer',ico:'💰',color:'#EAF3DE',tc:'#2D6A4F',
+   checks:['Opening float verified','Previous day sales reconciled','Receipts filed and accounted for','Supplier invoices reviewed','Payroll up to date','Weekly P&L updated and shared with GM','Cash discrepancies resolved','End-of-day cash count signed off']},
+  {id:'delivery',name:'Delivery',hod:'Delivery Coordinator',ico:'🚚',color:'#FFF0DC',tc:'#8B4500',
+   checks:['Orders confirmed and accurate','Riders briefed and on time','Packaging quality checked','Online orders synced','Complaints actioned same-day','Daily delivery count logged','Rider fuel and vehicle checked']},
+  {id:'procurement',name:'Procurement',hod:'Procurement Officer',ico:'🛒',color:'#FCEBEB',tc:'#8B1A1A',
+   checks:['Low-stock items ordered','Deliveries received and signed off','Incoming goods quality verified','Invoice matched to delivery note','Stock stored using FIFO','Weekly inventory count done','Supplier relationships maintained']},
+  {id:'hr',name:'HR & Recruitment',hod:'HR Officer',ico:'👥',color:'#EAF3DE',tc:'#2D6A4F',
+   checks:['Attendance confirmed for all shifts','Leave requests responded to within 24h','Disciplinary issues logged and escalated','New staff onboarding on track','Weekly coaching sessions done','Staff feedback collected','Grooming standards enforced']},
+  {id:'events',name:'Events',hod:'Events Coordinator',ico:'🎉',color:'#EEEDFE',tc:'#3C3489',
+   checks:['Event confirmed and prepared','Event promoted on all platforms','Setup requirements sent to maintenance','RSVPs tracked and table plan updated','Entertainment confirmed','Event-night staff briefed','Post-event review completed']},
+  {id:'security',name:'Security',hod:'Security Lead',ico:'🛡️',color:'#E6F1FB',tc:'#1A4A7A',
+   checks:['All security staff on duty','CCTV confirmed recording','Entry and exit protocols enforced','No overnight incidents reported','Incident log reviewed','Closing and lockup checklist signed off']},
+  {id:'it',name:'IT & Systems',hod:'IT Officer',ico:'💻',color:'#FDF6E3',tc:'#B8860B',
+   checks:['POS working on all terminals','Wi-Fi operational','CCTV recording confirmed','Payment terminals tested','Social media accounts accessible','System faults logged and escalated']},
+  {id:'marketing',name:'Marketing',hod:'GM (Marketing Lead)',ico:'📣',color:'#E6F1FB',tc:'#1A4A7A',
+   checks:['Instagram post published on time','Facebook post published','Minimum 2 Stories posted','All comments and DMs replied to','Active ad checked','Reel filmed or scheduled','Influencer DMs sent this week','UGC winner notified','Google Reviews checked','Next event promotion live']},
+];
+
+const DEFAULT_MKT={
+  fieldwork:{label:'🚶 Field Work',tag:'mt-field',tasks:['Visit 3 local businesses and introduce Urban Loft','Identify new shops or offices nearby to target','Check competitor cafes — note prices and busy times','Distribute flyers in town centre or market area','Follow up on leads from yesterday']},
+  instagram:{label:'📸 Instagram',tag:'mt-ig',tasks:['Post a Story by 9AM — morning coffee or café opening','Post 4PM Happy Hour Story','Search #BusiaCity — like and comment on 10 posts','DM 1 new local influencer using the outreach script','Check #UrbanLoftBusia — engage any tags','Reply to all comments within 2 hours']},
+  facebook:{label:'📘 Facebook',tag:'mt-fb',tasks:['Share today\'s post natively to Facebook','Check Facebook ad — screenshot reach and send to GM','Engage with all Facebook comments today','Check Event RSVPs — remind anyone marked Interested']},
+  content:{label:'🎬 Content',tag:'mt-content',tasks:['Film at least 2 short clips today','Edit and save 1 Reel draft in Instagram','Photograph today\'s specials for tomorrow\'s content','Share any customer UGC tags to Stories']},
+};
+
+// ── STATE (localStorage — no backend needed) ──────────────────
+const TODAY = new Date().toDateString();
+const STORE_KEY = 'ul_portal_v3';
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      const d = JSON.parse(raw);
+      // Always keep edited checklists; reset checks/submitted on new day
+      if(d.todayKey !== TODAY){
+        return {
+          todayKey:TODAY,
+          depts: d.depts && d.depts.length ? d.depts : JSON.parse(JSON.stringify(DEFAULT_DEPTS)),
+          mktCats: d.mktCats && Object.keys(d.mktCats).length ? d.mktCats : JSON.parse(JSON.stringify(DEFAULT_MKT)),
+          checks:{}, notes:{}, submitted:{},
+          mktChecks:{}, mktNote:'', mktSubmitted:false,
+        };
+      }
+      return d;
+    }
+  }catch(e){}
+  return {
+    todayKey:TODAY,
+    depts: JSON.parse(JSON.stringify(DEFAULT_DEPTS)),
+    mktCats: JSON.parse(JSON.stringify(DEFAULT_MKT)),
+    checks:{}, notes:{}, submitted:{},
+    mktChecks:{}, mktNote:'', mktSubmitted:false,
+  };
+}
+
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); }catch(e){}
+}
+
+let S = loadState();
+
+// ── AUTH ──────────────────────────────────────────────────────
+let CU = null;
+let clockInterval = null;
+
+function doLogin(){
+  const code = document.getElementById('code-input').value.trim().toUpperCase();
+  const u = USERS[code];
+  if(!u){ document.getElementById('login-err').textContent = 'Invalid access code. Please check and try again.'; return; }
+  CU = {...u, code};
+  document.getElementById('login-wrap').style.display = 'none';
+  const ma = document.getElementById('main-app');
+  ma.style.display = 'flex';
+  ma.style.flexDirection = 'column';
+  const rb = document.getElementById('tb-role');
+  rb.className = 'tb-role ' + u.roleClass;
+  rb.textContent = u.role==='gm' ? 'General Manager' : u.role==='mkt' ? 'Field Marketer' : u.name + ' HOD';
+  tickClock();
+  if(clockInterval) clearInterval(clockInterval);
+  clockInterval = setInterval(tickClock, 30000);
+  if(u.role==='gm') renderGM();
+  else if(u.role==='hod') renderHOD();
+  else renderMKT();
+}
+
+function doLogout(){
+  CU = null;
+  if(clockInterval) clearInterval(clockInterval);
+  document.getElementById('main-app').style.display = 'none';
+  document.getElementById('login-wrap').style.display = 'flex';
+  document.getElementById('code-input').value = '';
+  document.getElementById('login-err').textContent = '';
+  ['gm-pane','hod-pane','mkt-pane'].forEach(id=>{
+    const e = document.getElementById(id);
+    e.innerHTML = ''; e.classList.remove('active');
+  });
+}
+
+function tickClock(){
+  const n = new Date();
+  document.getElementById('tb-clock').textContent =
+    n.toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit',hour12:true}) + ' · ' +
+    n.toLocaleDateString('en-KE',{weekday:'short',day:'numeric',month:'short'});
+}
+
+// ── GM VIEW ───────────────────────────────────────────────────
+function renderGM(){
+  const p = document.getElementById('gm-pane'); p.classList.add('active');
+  p.innerHTML = `
+    <div class="gm-nav">
+      <button class="gm-tab active" onclick="gmSwitch('overview',this)">📊 Live Overview</button>
+      <button class="gm-tab" onclick="gmSwitch('detail',this)">📋 Dept Detail</button>
+      <button class="gm-tab" onclick="gmSwitch('marketer',this)">📍 Field Marketer</button>
+      <button class="gm-tab" onclick="gmSwitch('editor',this)">✏️ Edit Checklists</button>
+    </div>
+    <div id="gt-overview" class="pane active"></div>
+    <div id="gt-detail" class="pane"></div>
+    <div id="gt-marketer" class="pane"></div>
+    <div id="gt-editor" class="pane"></div>`;
+  buildOverview(); buildDetail(); buildMarketerGM(); buildEditor();
+  // Auto-refresh overview and detail every 15s
+  setInterval(()=>{ if(CU&&CU.role==='gm'){ S=loadState(); buildOverview(); buildDetail(); buildMarketerGM(); }}, 15000);
+}
+
+function gmSwitch(name, btn){
+  document.querySelectorAll('.gm-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('#gm-pane .pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('gt-'+name).classList.add('active');
+  if(name==='overview') buildOverview();
+  if(name==='detail') buildDetail();
+  if(name==='marketer') buildMarketerGM();
+  if(name==='editor') buildEditor();
+}
+
+function dStats(d){
+  const done=d.checks.filter((_,i)=>S.checks[d.id+'_'+i]).length;
+  const total=d.checks.length;
+  return{done,total,pct:total?Math.round(done/total*100):0};
+}
+
+function buildOverview(){
+  const div=document.getElementById('gt-overview'); if(!div)return;
+  const now=new Date().toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit',hour12:true});
+  let html=`<div class="info-box">Auto-refreshes every 15 seconds · Last updated: ${now}<br>When an HOD submits their checks, their card updates here instantly.</div>
+  <div class="sec-title">Department status — live</div><div class="ov-grid">`;
+  S.depts.forEach(d=>{
+    const{done,total,pct}=dStats(d); const sub=S.submitted[d.id];
+    const bc=pct===100?'ob-green':pct>=50?'ob-amber':done>0?'ob-red':'ob-none';
+    const bl=pct===100?'All clear':pct>=50?'In progress':done>0?'Started':'Not started';
+    const fc=pct===100?'of-green':pct>=50?'of-amber':done>0?'of-red':'of-none';
+    html+=`<div class="ov-card">
+      <div class="ov-top"><div class="ov-ico" style="background:${d.color}">${d.ico}</div>
+      <div class="ov-name">${d.name}</div><span class="ov-badge ${bc}">${bl}</span></div>
+      <div class="ov-bar-row"><div class="ov-bar"><div class="ov-fill ${fc}" style="width:${pct}%"></div></div><div class="ov-pct">${pct}%</div></div>
+      <div class="ov-meta">${d.hod} · ${done}/${total} checks</div>
+      <div class="ov-meta">${sub?`<span class="sub-yes">✓ Submitted ${sub}</span>`:`<span class="sub-no">⏳ Not submitted yet</span>`}</div>
+    </div>`;
+  });
+  const cats=Object.keys(S.mktCats);
+  const mD=cats.reduce((a,c)=>a+S.mktCats[c].tasks.filter((_,i)=>S.mktChecks[c+'_'+i]).length,0);
+  const mT=cats.reduce((a,c)=>a+S.mktCats[c].tasks.length,0);
+  const mP=mT?Math.round(mD/mT*100):0;
+  const mfc=mP===100?'of-green':mP>=50?'of-amber':mD>0?'of-red':'of-none';
+  const mbc=mP===100?'ob-green':mP>=50?'ob-amber':mD>0?'ob-red':'ob-none';
+  html+=`<div class="ov-card">
+    <div class="ov-top"><div class="ov-ico" style="background:#EAF3DE">📍</div>
+    <div class="ov-name">Field Marketer</div><span class="ov-badge ${mbc}">${mP===100?'All clear':mP>=50?'In progress':mD>0?'Started':'Not started'}</span></div>
+    <div class="ov-bar-row"><div class="ov-bar"><div class="ov-fill ${mfc}" style="width:${mP}%"></div></div><div class="ov-pct">${mP}%</div></div>
+    <div class="ov-meta">Field Marketer · ${mD}/${mT} tasks</div>
+    <div class="ov-meta">${S.mktSubmitted?`<span class="sub-yes">✓ Report submitted</span>`:`<span class="sub-no">⏳ Report pending</span>`}</div>
+  </div></div>`;
+  div.innerHTML=html;
+}
+
+function buildDetail(){
+  const div=document.getElementById('gt-detail'); if(!div)return;
+  div.innerHTML=`<div class="sec-title">Full check detail — all departments</div>`+
+  S.depts.map(d=>{
+    const{done,total}=dStats(d); const sub=S.submitted[d.id]; const note=S.notes[d.id]||'';
+    return`<div class="det-card" id="dc-${d.id}">
+      <div class="det-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="det-hl">
+          <div class="det-ico" style="background:${d.color}">${d.ico}</div>
+          <div><div class="det-name">${d.name}</div>
+          <div class="det-meta">${d.hod} · ${done}/${total} · ${sub?'Submitted '+sub:'Pending'}</div></div>
+        </div><span class="det-chev">›</span>
+      </div>
+      <div class="det-body">
+        ${d.checks.map((c,i)=>{const ck=S.checks[d.id+'_'+i];
+          return`<div class="det-row"><span class="det-dot ${ck?'dd-green':'dd-gray'}"></span>
+          <span class="det-text${ck?' done':''}">${c}</span>${ck?'<span style="font-size:11px;color:var(--green);margin-left:auto">✓</span>':''}</div>`;}).join('')}
+        ${note?`<div class="det-note"><strong>HOD note:</strong> ${note}</div>`:''}
+      </div></div>`;}).join('');
+}
+
+function buildMarketerGM(){
+  const div=document.getElementById('gt-marketer'); if(!div)return;
+  const cats=Object.keys(S.mktCats);
+  const mD=cats.reduce((a,c)=>a+S.mktCats[c].tasks.filter((_,i)=>S.mktChecks[c+'_'+i]).length,0);
+  const mT=cats.reduce((a,c)=>a+S.mktCats[c].tasks.length,0);
+  div.innerHTML=`<div class="sec-title">Field marketer daily report</div>
+  <div class="info-box ${S.mktSubmitted?'green':''}">Tasks done: <strong>${mD}/${mT}</strong> · ${S.mktSubmitted?'✓ Report submitted':'⏳ Report pending'}${S.mktNote?'<br><strong>Field notes:</strong> '+S.mktNote:''}</div>`+
+  cats.map(cat=>{const c=S.mktCats[cat];const done=c.tasks.filter((_,i)=>S.mktChecks[cat+'_'+i]).length;
+    return`<div style="background:#fff;border:0.5px solid var(--border);border-radius:var(--radius);padding:.9rem 1rem;margin-bottom:9px;box-shadow:var(--shadow)">
+      <div style="font-size:13px;font-weight:500;margin-bottom:.6rem;color:var(--text)">${c.label} · ${done}/${c.tasks.length}</div>
+      ${c.tasks.map((t,i)=>{const ck=S.mktChecks[cat+'_'+i];
+        return`<div style="display:flex;align-items:center;gap:8px;padding:.35rem 0;border-bottom:0.5px solid var(--border);font-size:12px">
+          <span style="width:7px;height:7px;border-radius:50%;background:${ck?'var(--green)':'var(--border2)'};flex-shrink:0;display:inline-block"></span>
+          <span style="${ck?'text-decoration:line-through;color:var(--text3)':'color:var(--text2)'}">${t}</span>
+          ${ck?'<span style="margin-left:auto;font-size:10px;color:var(--green)">✓</span>':''}</div>`;}).join('')}
+    </div>`;}).join('');
+}
+
+// ── EDITOR ────────────────────────────────────────────────────
+let edMode='dept', edId='kitchen';
+
+function buildEditor(){
+  const div=document.getElementById('gt-editor'); if(!div)return;
+  const dOpts=S.depts.map(d=>`<option value="${d.id}"${d.id===edId&&edMode==='dept'?' selected':''}>${d.name}</option>`).join('');
+  const mOpts=Object.keys(S.mktCats).map(c=>`<option value="${c}"${c===edId&&edMode==='mkt'?' selected':''}>${S.mktCats[c].label.replace(/^\S+\s/,'')}</option>`).join('');
+  div.innerHTML=`
+    <div class="info-box"><strong>GM only.</strong> Add, edit or delete checklist items. Changes save instantly and appear for your team immediately when they next load their portal.</div>
+    <div class="editor-controls">
+      <select class="editor-sel" id="ed-type" onchange="edChangeType(this.value)">
+        <option value="dept"${edMode==='dept'?' selected':''}>Department checklists</option>
+        <option value="mkt"${edMode==='mkt'?' selected':''}>Field marketer tasks</option>
+      </select>
+      <select class="editor-sel" id="ed-id" onchange="edChangeId(this.value)">${edMode==='dept'?dOpts:mOpts}</select>
+    </div>
+    <div id="ed-body"></div>`;
+  renderEdBody();
+}
+
+function edChangeType(v){
+  edMode=v;
+  const sel=document.getElementById('ed-id');
+  if(v==='dept'){ sel.innerHTML=S.depts.map(d=>`<option value="${d.id}">${d.name}</option>`).join(''); edId=S.depts[0].id; }
+  else{ sel.innerHTML=Object.keys(S.mktCats).map(c=>`<option value="${c}">${S.mktCats[c].label.replace(/^\S+\s/,'')}</option>`).join(''); edId=Object.keys(S.mktCats)[0]; }
+  renderEdBody();
+}
+function edChangeId(v){ edId=v; renderEdBody(); }
+
+function renderEdBody(){
+  const div=document.getElementById('ed-body'); if(!div)return;
+  let items, headTitle, headIco='';
+  if(edMode==='dept'){
+    const d=S.depts.find(x=>x.id===edId); if(!d)return;
+    items=d.checks; headTitle=d.name; headIco=d.ico+' ';
+  } else {
+    const c=S.mktCats[edId]; if(!c)return;
+    items=c.tasks; headTitle=c.label;
+  }
+  div.innerHTML=`<div class="editor-card">
+    <div class="editor-head-bar">
+      <div class="editor-head-title">${headIco}${headTitle}</div>
+      <span class="editor-count">${items.length} items</span>
+    </div>
+    <div class="editor-list">${items.map((t,i)=>`
+      <div class="ei-row" id="ei-${edId}-${i}">
+        <span class="ei-num">${i+1}.</span>
+        <span class="ei-text" id="eit-${edId}-${i}">${t}</span>
+        <input class="ei-input" id="eii-${edId}-${i}" value="${t.replace(/"/g,'&quot;')}"
+          onkeydown="if(event.key==='Enter')edSave('${edId}',${i})">
+        <div class="ei-btn-group">
+          <button class="ei-btn" id="eeb-${edId}-${i}" onclick="edEdit('${edId}',${i})">✏️ Edit</button>
+          <button class="ei-save" id="esb-${edId}-${i}" onclick="edSave('${edId}',${i})">Save</button>
+          <button class="ei-btn ei-del" onclick="edDel('${edId}',${i})">🗑</button>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div class="add-row">
+      <input class="add-input" id="add-inp" placeholder="Type new item and press Add or Enter..."
+        onkeydown="if(event.key==='Enter')edAdd()">
+      <button class="add-btn" onclick="edAdd()">+ Add</button>
+    </div>
+  </div>`;
+}
+
+function edEdit(id,i){
+  document.getElementById('eit-'+id+'-'+i).style.display='none';
+  document.getElementById('eii-'+id+'-'+i).style.display='block';
+  document.getElementById('eii-'+id+'-'+i).focus();
+  document.getElementById('eeb-'+id+'-'+i).style.display='none';
+  document.getElementById('esb-'+id+'-'+i).style.display='inline-block';
+}
+function edSave(id,i){
+  const v=document.getElementById('eii-'+id+'-'+i).value.trim(); if(!v)return;
+  if(edMode==='dept'){ const d=S.depts.find(x=>x.id===id); if(d)d.checks[i]=v; }
+  else { S.mktCats[id].tasks[i]=v; }
+  saveState();
+  document.getElementById('eit-'+id+'-'+i).textContent=v;
+  document.getElementById('eit-'+id+'-'+i).style.display='';
+  document.getElementById('eii-'+id+'-'+i).style.display='none';
+  document.getElementById('eeb-'+id+'-'+i).style.display='';
+  document.getElementById('esb-'+id+'-'+i).style.display='none';
+}
+function edDel(id,i){
+  if(!confirm('Delete this item?'))return;
+  if(edMode==='dept'){
+    const d=S.depts.find(x=>x.id===id); if(!d)return; d.checks.splice(i,1);
+    Object.keys(S.checks).filter(k=>k.startsWith(id+'_')).forEach(k=>delete S.checks[k]);
+  } else {
+    S.mktCats[id].tasks.splice(i,1);
+    Object.keys(S.mktChecks).filter(k=>k.startsWith(id+'_')).forEach(k=>delete S.mktChecks[k]);
+  }
+  saveState(); renderEdBody();
+}
+function edAdd(){
+  const inp=document.getElementById('add-inp'); const v=inp.value.trim(); if(!v)return;
+  if(edMode==='dept'){ const d=S.depts.find(x=>x.id===edId); if(d)d.checks.push(v); }
+  else { S.mktCats[edId].tasks.push(v); }
+  saveState(); inp.value=''; renderEdBody();
+}
+
+// ── HOD VIEW ──────────────────────────────────────────────────
+function renderHOD(){
+  const p=document.getElementById('hod-pane'); p.classList.add('active');
+  const d=S.depts.find(x=>x.id===CU.deptId); if(!d){p.innerHTML='<p style="padding:2rem;color:var(--text3)">Department not found.</p>';return;}
+  function draw(){
+    const done=d.checks.filter((_,i)=>S.checks[d.id+'_'+i]).length;
+    const total=d.checks.length; const pct=total?Math.round(done/total*100):0;
+    const sub=S.submitted[d.id]; const note=S.notes[d.id]||'';
+    const fillColor=pct===100?'#2D6A4F':pct>=60?'#B8860B':'#8B1A1A';
+    p.innerHTML=`
+      <div class="hod-banner">
+        <div class="hod-dept-name">${d.ico} ${d.name}</div>
+        <div class="hod-hod-name">HOD: ${d.hod}</div>
+        <div class="hod-prog-row">
+          <div class="hod-bar"><div class="hod-fill" id="hf" style="width:${pct}%;background:${fillColor}"></div></div>
+          <div class="hod-pct" id="hp" style="color:${fillColor}">${pct}%</div>
+        </div>
+        <div class="hod-instructions">Tap each item as you verify it. Submit your report when all checks are done.</div>
+      </div>
+      <ul class="check-list">${d.checks.map((c,i)=>{const ck=S.checks[d.id+'_'+i];
+        return`<li class="check-item${ck?' done':''}" onclick="hodTick('${d.id}',${i},this)">
+          <div class="chk"></div><span class="ci-text">${c}</span></li>`;}).join('')}</ul>
+      <div class="note-box">
+        <div class="note-label">Notes for GM</div>
+        <textarea class="note-area" id="hod-note" placeholder="Issues, observations, requests for the GM...">${note}</textarea>
+      </div>
+      <button class="submit-btn${sub?' submitted':''}" id="hod-sub" onclick="hodSubmit('${d.id}')">
+        ${sub?`✓ Submitted at ${sub} — GM can see your checks`:`Send report to GM`}
+      </button>`;
+  }
+  draw();
+}
+
+function hodTick(deptId,i,el){
+  S.checks[deptId+'_'+i]=!S.checks[deptId+'_'+i];
+  el.classList.toggle('done',S.checks[deptId+'_'+i]);
+  const d=S.depts.find(x=>x.id===deptId);
+  const done=d.checks.filter((_,ci)=>S.checks[deptId+'_'+ci]).length;
+  const total=d.checks.length; const pct=total?Math.round(done/total*100):0;
+  const fillColor=pct===100?'#2D6A4F':pct>=60?'#B8860B':'#8B1A1A';
+  const hf=document.getElementById('hf'); const hp=document.getElementById('hp');
+  if(hf){hf.style.width=pct+'%';hf.style.background=fillColor;}
+  if(hp){hp.textContent=pct+'%';hp.style.color=fillColor;}
+  saveState();
+}
+
+function hodSubmit(deptId){
+  S.notes[deptId]=(document.getElementById('hod-note')||{}).value||'';
+  const now=new Date().toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit',hour12:true});
+  S.submitted[deptId]=now; saveState();
+  const btn=document.getElementById('hod-sub');
+  if(btn){btn.className='submit-btn submitted';btn.textContent='✓ Submitted at '+now+' — GM can see your checks';}
+}
+
+// ── MARKETER VIEW ─────────────────────────────────────────────
+function renderMKT(){
+  const p=document.getElementById('mkt-pane'); p.classList.add('active');
+  function draw(){
+    const cats=Object.keys(S.mktCats);
+    const mD=cats.reduce((a,c)=>a+S.mktCats[c].tasks.filter((_,i)=>S.mktChecks[c+'_'+i]).length,0);
+    const mT=cats.reduce((a,c)=>a+S.mktCats[c].tasks.length,0);
+    const pct=mT?Math.round(mD/mT*100):0;
+    const fillColor=pct===100?'#2D6A4F':pct>=60?'#B8860B':'#8B1A1A';
+    p.innerHTML=`
+      <div class="hod-banner">
+        <div class="hod-dept-name">📍 Field Marketer</div>
+        <div class="hod-hod-name">Daily task board — Urban Loft Café & Bar</div>
+        <div class="hod-prog-row">
+          <div class="hod-bar"><div class="hod-fill" id="mf" style="width:${pct}%;background:${fillColor}"></div></div>
+          <div class="hod-pct" id="mp" style="color:${fillColor}">${pct}%</div>
+        </div>
+        <div class="hod-instructions">Tick each task as you complete it. Submit your daily report to the GM when done.</div>
+      </div>
+      <div class="mkt-grid">${cats.map(cat=>{const c=S.mktCats[cat];const done=c.tasks.filter((_,i)=>S.mktChecks[cat+'_'+i]).length;
+        return`<div class="mkt-card">
+          <div class="mkt-card-title">${c.label} (${done}/${c.tasks.length})</div>
+          <ul style="list-style:none">${c.tasks.map((t,i)=>{const ck=S.mktChecks[cat+'_'+i];
+            return`<li class="mkt-task${ck?' done':''}" onclick="mktTick('${cat}',${i},this)">
+              <div class="mkt-chk"></div><span class="mkt-text">${t}</span>
+              <span class="mkt-tag ${c.tag||'mt-field'}">${(c.tag||'mt-field').replace('mt-','')}</span></li>`;}).join('')}
+          </ul></div>`;}).join('')}
+      </div>
+      <div class="note-box">
+        <div class="note-label">Daily field report</div>
+        <textarea class="note-area" id="mkt-note" placeholder="What happened today? Any leads, observations, businesses visited...">${S.mktNote||''}</textarea>
+      </div>
+      <button class="submit-btn${S.mktSubmitted?' submitted':''}" id="mkt-sub" onclick="mktSubmit()">
+        ${S.mktSubmitted?'✓ Report submitted — GM can see your progress':'Send daily report to GM'}
+      </button>`;
+  }
+  draw();
+}
+
+function mktTick(cat,i,el){
+  S.mktChecks[cat+'_'+i]=!S.mktChecks[cat+'_'+i];
+  el.classList.toggle('done',S.mktChecks[cat+'_'+i]);
+  const cats=Object.keys(S.mktCats);
+  const mD=cats.reduce((a,c)=>a+S.mktCats[c].tasks.filter((_,i)=>S.mktChecks[c+'_'+i]).length,0);
+  const mT=cats.reduce((a,c)=>a+S.mktCats[c].tasks.length,0);
+  const pct=mT?Math.round(mD/mT*100):0;
+  const fillColor=pct===100?'#2D6A4F':pct>=60?'#B8860B':'#8B1A1A';
+  const mf=document.getElementById('mf'); const mp=document.getElementById('mp');
+  if(mf){mf.style.width=pct+'%';mf.style.background=fillColor;}
+  if(mp){mp.textContent=pct+'%';mp.style.color=fillColor;}
+  saveState();
+}
+
+function mktSubmit(){
+  S.mktNote=(document.getElementById('mkt-note')||{}).value||'';
+  S.mktSubmitted=true; saveState();
+  const now=new Date().toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit',hour12:true});
+  const btn=document.getElementById('mkt-sub');
+  if(btn){btn.className='submit-btn submitted';btn.textContent='✓ Report submitted at '+now+' — GM can see your progress';}
+}
+</script>
+</body>
+</html>
